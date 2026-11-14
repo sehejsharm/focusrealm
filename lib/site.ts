@@ -95,6 +95,7 @@ export const footerNav = [
     links: [
       { href: "https://focus-realm.com", label: "Education", external: true },
       { href: "https://misehotel.com", label: "Hospitality · Mise", external: true },
+      { href: "https://misehotel.com/focusrealm", label: "Mise by Focus Realm", external: true },
     ],
   },
   {

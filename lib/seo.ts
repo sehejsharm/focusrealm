@@ -124,6 +124,14 @@ export const organizationSchema = {
     { "@type": "Brand", name: "Mise", url: "https://misehotel.com" },
     { "@type": "Brand", name: "Focus Realm Education", url: "https://focus-realm.com" },
   ],
+  // Mise is a Focus Realm company with its own site; its entity @id lives there.
+  subOrganization: {
+    "@type": "Organization",
+    "@id": "https://misehotel.com/#organization",
+    name: "Mise",
+    url: "https://misehotel.com",
+    subjectOf: { "@type": "AboutPage", url: "https://misehotel.com/focusrealm", name: "Mise by Focus Realm" },
+  },
   numberOfEmployees: { "@type": "QuantitativeValue", minValue: 3 },
   // The two product lines. Each is described in full on its own site.
   makesOffer: [

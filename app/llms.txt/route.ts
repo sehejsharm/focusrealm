@@ -54,6 +54,7 @@ ${team.map((p) => `- ${p.name} — ${p.role}, ${site.name}. ${absoluteUrl(`/team
 - ${absoluteUrl("/team")} — founders
 - ${absoluteUrl("/security")} — security and trust centre
 - ${absoluteUrl("/contact")} — contact
+- https://misehotel.com/focusrealm — Mise by Focus Realm: how Mise relates to Focus Realm
 `;
 
   return new Response(body, {

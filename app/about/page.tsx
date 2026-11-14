@@ -30,6 +30,7 @@ const lines = [
     body: "The service execution platform for hotels. Standards run as timed tasks on staff phones, and every task leaves evidence and a service record behind.",
     href: "https://misehotel.com",
     cta: "Explore Mise",
+    secondary: { href: "https://misehotel.com/focusrealm", label: "How Mise relates to Focus Realm" },
   },
   {
     sector: "Education",
@@ -37,6 +38,7 @@ const lines = [
     body: "An AI-driven, gamified learning platform for schools, colleges and universities — a clean core, optional modules, and a layer built for employability.",
     href: "https://focus-realm.com",
     cta: "Explore Focus Realm Education",
+    secondary: null,
   },
 ];
 
@@ -96,13 +98,23 @@ export default function AboutPage() {
                   </p>
                   <h2 className="mt-4 text-[1.5rem] leading-tight font-semibold text-paper">{line.name}</h2>
                   <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{line.body}</p>
-                  <a
-                    href={line.href}
-                    className="mt-auto inline-flex items-center gap-2 pt-7 text-[0.92rem] font-medium text-brand-cyan underline decoration-brand/40 underline-offset-4 hover:decoration-brand-bright"
-                  >
-                    {line.cta}
-                    <ArrowRight />
-                  </a>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-7">
+                    <a
+                      href={line.href}
+                      className="inline-flex items-center gap-2 text-[0.92rem] font-medium text-brand-cyan underline decoration-brand/40 underline-offset-4 hover:decoration-brand-bright"
+                    >
+                      {line.cta}
+                      <ArrowRight />
+                    </a>
+                    {line.secondary ? (
+                      <a
+                        href={line.secondary.href}
+                        className="text-[0.88rem] text-muted underline decoration-line-strong underline-offset-4 hover:text-paper"
+                      >
+                        {line.secondary.label}
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </Reveal>
             ))}
