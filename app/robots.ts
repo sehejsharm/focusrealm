@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { absoluteUrl, isUnindexableHost, siteUrl } from "@/lib/site";
 
+/** Needed by the plain-file build for Cloudflare. */
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   // A preview deployment disallows everything: canonicals already point at the
   // production domain, so letting crawlers in here only creates a duplicate.

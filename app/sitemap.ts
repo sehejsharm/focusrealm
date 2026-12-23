@@ -4,6 +4,9 @@ import { team } from "@/lib/content";
 import { teamPhoto } from "@/lib/team-photos";
 import { absoluteUrl } from "@/lib/site";
 
+/** Needed by the plain-file build for Cloudflare. */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 

@@ -1,5 +1,3 @@
-import { NextResponse } from "next/server";
-
 import { legal, site, siteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -24,7 +22,7 @@ const FIELD_KEY = /^[a-z][a-zA-Z0-9_-]{0,39}$/;
 
 /** Every response carries a request id and is never cached. */
 function respond(body: Record<string, unknown>, status: number, requestId: string) {
-  return NextResponse.json(body, {
+  return Response.json(body, {
     status,
     headers: { "Cache-Control": "no-store", "X-Request-Id": requestId },
   });

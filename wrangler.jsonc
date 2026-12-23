@@ -1,0 +1,12 @@
+{
+  "name": "focusrealm",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Pages are plain files; only addresses with no file reach the Worker.
+  "assets": { "directory": "out", "binding": "ASSETS", "html_handling": "drop-trailing-slash", "not_found_handling": "404-page" },
+  // RESEND_API_KEY is a secret, set in the Cloudflare dashboard, never here.
+  // LEAD_FROM_EMAIL and LEAD_NOTIFY_EMAIL can be set there too.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

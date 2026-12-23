@@ -78,6 +78,8 @@ const miseRedirects: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
+  // Plain files for Cloudflare; cloudflare/build.mjs sets this and carries over the rules below.
+  ...(process.env.STATIC_EXPORT === "1" ? { output: "export" as const, images: { unoptimized: true } } : {}),
   async redirects() {
     return [
       // Photo gallery removed at the founder's request.
