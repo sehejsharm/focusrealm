@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og";
 export const alt = "Focus Realm — software for education and hospitality";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+/** Needed by the plain-file build for Cloudflare. */
+export const dynamic = "force-static";
 
 /**
  * Site-wide social card. Nested routes inherit this unless they export their

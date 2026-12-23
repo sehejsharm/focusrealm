@@ -9,6 +9,8 @@ import { teamPhoto } from "@/lib/team-photos";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+/** Needed by the plain-file build for Cloudflare. */
+export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return team.map((person) => ({ slug: person.slug }));
